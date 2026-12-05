@@ -1,0 +1,71 @@
+{
+  "paper": {
+    "title": "Analysis of Long-term Average Behaviors of Probabilistic Task Systems",
+    "version": "DOI 10.1145/3696355.3696365 (RTNS 2024 author copy)",
+    "url": "https://www.cis.upenn.edu/~linhphan/papers/cai-rtns24.pdf",
+    "pdf_sha256": "ed0d57a67edefff26398de3188cd20f30794e438f1ff15af5487a73cf0d70bad"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 The System Model (opening, before 2.1)",
+    "5 Evaluation (setup and workload)",
+    "5.1 Ground truth computation",
+    "5.2 Sampling methodology",
+    "5.3 Accuracy of the sampling method",
+    "5.4 Performance and scalability of sampling",
+    "5.5 Case study: rover control system",
+    "6 Related Work",
+    "7 Conclusion and Future Work"
+  ],
+  "sections_skimmed": [
+    "2.1 Configurations",
+    "3 Unit Intervals and Markov Chains",
+    "4 Markov chain construction and irreducibility",
+    "References"
+  ],
+  "pages_total": 12,
+  "pages_read": 6,
+  "pages_read_list": [1, 2, 8, 9, 10, 11],
+  "pages_skimmed": 6,
+  "pages_skimmed_list": [3, 4, 5, 6, 7, 12],
+  "figures_total": 6,
+  "tables_total": 3,
+  "figures_inspected": [
+    "Figure 4 (page 9, rendered as an image)",
+    "Table 1 (page 8, text)",
+    "Table 2 (page 9, rendered as an image)",
+    "Table 3 (page 11, text)"
+  ],
+  "figures_not_inspected": [
+    "Figures 1 to 3 (theory illustrations, skimmed pages)",
+    "Figures 5 and 6 (convergence time, wall-clock timing; captions and text read, plots not inspected)"
+  ],
+  "code": {
+    "repo": "https://github.com/fyc1007261/analysis-LTA",
+    "commit": "5e255b0d4c1a7d21743f5e6f03aee2341291bdba",
+    "license": "none (no LICENSE file; private use only)",
+    "files_read": [
+      {"path": "readme.md", "lines": 105},
+      {"path": "requirements.txt", "lines": 5},
+      {"path": "task_gen.py", "lines": 42},
+      {"path": "markov_ground_truth.py", "lines": 183},
+      {"path": "markov_sampling.py", "lines": 188},
+      {"path": "utils.py", "lines": 101},
+      {"path": "task.py", "lines": 82}
+    ]
+  },
+  "excluded": [
+    {"path": "state.py", "reason": "405 lines; function list read only (simulate_one_step, simulate_one_step_edf, simulate_non_harmonic, simulate_non_harmonic_edf, simulate_non_harmonic_non_preempt); bodies to be read at the execution stage"},
+    {"path": "case_study/", "reason": "rover case study is not the reproduced result"},
+    {"path": "m1k1.json, m4k5.json, m8k10.json", "reason": "only m3k4.json is used for the default (m,k)=(3,4) constraint"}
+  ],
+  "open_questions": [
+    "Section 5.1 says ground truth uses scipy eigenvectors of the Markov chain; the released markov_ground_truth.py instead enumerates every execution-time combination over one hyperperiod. With D=T and jobs killed at the deadline, hyperperiods are independent, so both should give the same values; to be confirmed.",
+    "Section 5.1 draws periods from {3, 4, 6, 12}; the released task_gen.py draws integer periods from [1, max_period] and forces one task to max_period. Which generator produced Table 2 is not stated.",
+    "Section 5 says 8 task set sizes times 5 loads (C/T) times 50 sets = 2000 task sets, but Table 1 lists only sizes 5 to 10; the other two sizes are not named.",
+    "Table 2 reports absolute difference in percent per task; whether the mean is over tasks or over task sets is not stated.",
+    "The sampler's convergence threshold R-hat 1.0002 and stabilization length are hard-coded (t_stab = 30000000 / state_duration steps); the paper states T_stab = 5000 jobs."
+  ]
+}

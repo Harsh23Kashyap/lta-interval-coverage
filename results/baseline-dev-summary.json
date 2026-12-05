@@ -1,0 +1,60 @@
+{
+ "n_rows": 190,
+ "n_sets_policies": 38,
+ "all_converged": true,
+ "n_hyper_median": 6664.0,
+ "miss_abs_pp": {
+  "mean": 0.0214,
+  "median": 0.0,
+  "p99": 0.1996,
+  "max": 0.4277
+ },
+ "miss_nonzero_tasks": 61,
+ "miss_coverage_binom": {
+  "covered": 61,
+  "of": 61,
+  "rate": 1.0
+ },
+ "miss_coverage_bm": {
+  "covered": 61,
+  "of": 61,
+  "rate": 1.0
+ },
+ "miss_se_ratio_bm_over_binom_median": 0.89,
+ "viol_abs_pp": {
+  "mean": 0.0346,
+  "median": 0.0,
+  "p99": 0.3959,
+  "max": 0.5935
+ },
+ "viol_nonzero_tasks": 52,
+ "viol_coverage_binom": {
+  "covered": 40,
+  "of": 52,
+  "rate": 0.7692
+ },
+ "viol_coverage_bm": {
+  "covered": 49,
+  "of": 52,
+  "rate": 0.9423
+ },
+ "viol_se_ratio_bm_over_binom_median": 1.647,
+ "viol_cluster_bootstrap": {
+  "clusters": 37,
+  "bm_ci": [
+   0.8704,
+   1.0
+  ],
+  "binom_ci": [
+   0.6471,
+   0.881
+  ],
+  "diff_ci": [
+   0.0851,
+   0.2679
+  ],
+  "discordant_bm_only": 9,
+  "discordant_binom_only": 0
+ },
+ "viol_lag1_median": 0.555
+}

@@ -1,0 +1,32 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/run_slice.py ./results/extension 2000 16 --sealed (wrapped in prt.integrity.run_with_receipt); then scripts/analyze.py results/extension/tasks.jsonl",
+ "started": "2026-12-01T20:05:36Z",
+ "finished": "2026-12-01T20:07:16Z",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/tasks.jsonl",
+  "results/extension/progress.jsonl",
+  "results/extension/done.json",
+  "results/extension-summary.json",
+  "results/extension-receipts/01-run_slice.json.gz",
+  "results/extension-receipts/02-analyze.json.gz"
+ ],
+ "receipts": 2,
+ "primary_result": {
+  "endpoint": "batch-means coverage of the (3,4) violation rate",
+  "covered": 215,
+  "of": 237,
+  "rate": 0.9072,
+  "cluster_bootstrap_95": [
+   0.8652,
+   0.9452
+  ],
+  "target": [
+   0.92,
+   0.98
+  ],
+  "target_met": false,
+  "protocol_outcome": "refuted (batch-means coverage below 0.92)"
+ }
+}

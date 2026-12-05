@@ -1,0 +1,38 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment (environment/.venv from uv.lock, no rebuild); python -B -s with PYTHONDONTWRITEBYTECODE=1, PYTHONNOUSERSITE=1 and PYTHONPYCACHEPREFIX pointed at an empty, never-created directory so no existing bytecode was read; seal checked by --sealed before the run",
+ "started": "2026-12-01T20:10:13Z",
+ "finished": "2026-12-01T20:12:12Z",
+ "exit_code": 0,
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./results/rerun-pycache-empty PYTHONNOUSERSITE=1 ./environment/.venv/bin/python -B -s ./scripts/run_slice.py ./results/rerun-extension 2000 16 --sealed",
+  "/usr/bin/env PYTHONDONTWRITEBYTECODE=1 ./environment/.venv/bin/python -B ./scripts/analyze.py ./results/rerun-extension/tasks.jsonl > ./results/rerun-extension-summary.json"
+ ],
+ "scope": "every method and the control: the batch-means interval (method) and the binomial interval (control) are both computed in the same run of 160 set and policy runs, seeds 2000 to 2079; the development slice was not rerun",
+ "compared": [
+  "results/extension/tasks.jsonl vs results/rerun-extension/tasks.jsonl (all 750 rows, all fields, byte identical)",
+  "results/extension/done.json vs results/rerun-extension/done.json (byte identical)",
+  "results/extension/progress.jsonl vs results/rerun-extension/progress.jsonl (all fields except seconds)",
+  "results/extension-summary.json vs results/rerun-extension-summary.json (every field, including coverage counts and bootstrap intervals)"
+ ],
+ "hashes": {
+  "results/extension/tasks.jsonl": "999ddf0afd22e0df20b47eb37ae8ad75d41a3b2c16bd406e8f986907c80c9c79",
+  "results/rerun-extension/tasks.jsonl": "999ddf0afd22e0df20b47eb37ae8ad75d41a3b2c16bd406e8f986907c80c9c79",
+  "results/extension/done.json": "5e379d9f37d23c30a438ab29e31e280ec271135edcc6327d56654e30942fa804",
+  "results/rerun-extension/done.json": "5e379d9f37d23c30a438ab29e31e280ec271135edcc6327d56654e30942fa804"
+ },
+ "excluded_fields": [
+  "progress.jsonl seconds (wall-clock timings)"
+ ],
+ "tolerances": {
+  "tasks.jsonl": "exact (PROTOCOL.md Rerun tolerance: identical rows)",
+  "summary": "exact"
+ },
+ "matched": true,
+ "differences": [],
+ "primary_endpoint_rerun": {
+  "covered": 215,
+  "of": 237,
+  "rate": 0.9072
+ }
+}

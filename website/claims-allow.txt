@@ -1,0 +1,2 @@
+# Structural numbers in static pages: the paper venue year.
+2024

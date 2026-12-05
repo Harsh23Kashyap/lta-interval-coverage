@@ -1,0 +1,346 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/tasks.jsonl": "999ddf0afd22e0df20b47eb37ae8ad75d41a3b2c16bd406e8f986907c80c9c79",
+  "results/extension/progress.jsonl": "9c30d849610c42a0a4041c7b13ef2eb6b4e878e1619fd123c02428353c60463c",
+  "results/extension/done.json": "5e379d9f37d23c30a438ab29e31e280ec271135edcc6327d56654e30942fa804",
+  "results/extension-summary.json": "41cf0e2350f9707b51e22925ea863c3a146c80e71e4e618ac4cc0a7c067a24e9"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "every row has exactly the expected fields",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "done.json seed range is 2000 to 2079 with 16 per level",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "load level matches seed position",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "run order in tasks.jsonl equals progress.jsonl order",
+   "ok": true,
+   "detail": "150 row blocks, 150 runs in progress"
+  },
+  {
+   "name": "each run has tasks 0 to 4 in order, one shared run key",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress covers 80 seeds x 2 policies, each once",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "skipped count equals done.json",
+   "ok": true,
+   "detail": "10 skipped"
+  },
+  {
+   "name": "policy order inside a seed is EDF then static priority",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "n_hyper per run equals progress.jsonl",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "periods in {3,4,6,12} and identical across both policies of a seed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rates and standard errors in range",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "violation truth is zero whenever miss truth is zero (a (3,4) violation needs a miss)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "binomial SE identity: n = 4 chains x n_hyper x H/period jobs, n - 12 windows for violation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "n_rows matches report",
+   "ok": true,
+   "detail": "recomputed 750, reported 750"
+  },
+  {
+   "name": "n_sets_policies matches report",
+   "ok": true,
+   "detail": "recomputed 150, reported 150"
+  },
+  {
+   "name": "all_converged matches report",
+   "ok": true,
+   "detail": "recomputed True, reported True"
+  },
+  {
+   "name": "n_hyper_median matches report",
+   "ok": true,
+   "detail": "recomputed 6250.0, reported 6250.0"
+  },
+  {
+   "name": "miss_abs_pp matches report",
+   "ok": true,
+   "detail": "recomputed {'mean': 0.0344, 'median': 0.0, 'p99': 0.3362, 'max': 0.53}, reported {'mean': 0.0344, 'median': 0.0, 'p99': 0.3362, 'max': 0.53}"
+  },
+  {
+   "name": "miss_nonzero_tasks matches report",
+   "ok": true,
+   "detail": "recomputed 285, reported 285"
+  },
+  {
+   "name": "miss_coverage_binom matches report",
+   "ok": true,
+   "detail": "recomputed {'covered': 280, 'of': 285, 'rate': 0.9825}, reported {'covered': 280, 'of': 285, 'rate': 0.9825}"
+  },
+  {
+   "name": "miss_coverage_bm matches report",
+   "ok": true,
+   "detail": "recomputed {'covered': 269, 'of': 285, 'rate': 0.9439}, reported {'covered': 269, 'of': 285, 'rate': 0.9439}"
+  },
+  {
+   "name": "miss_se_ratio_bm_over_binom_median matches report",
+   "ok": true,
+   "detail": "recomputed 0.876, reported 0.876"
+  },
+  {
+   "name": "viol_abs_pp matches report",
+   "ok": true,
+   "detail": "recomputed {'mean': 0.0497, 'median': 0.0, 'p99': 0.6286, 'max': 1.1237}, reported {'mean': 0.0497, 'median': 0.0, 'p99': 0.6286, 'max': 1.1237}"
+  },
+  {
+   "name": "viol_nonzero_tasks matches report",
+   "ok": true,
+   "detail": "recomputed 237, reported 237"
+  },
+  {
+   "name": "viol_coverage_binom matches report",
+   "ok": true,
+   "detail": "recomputed {'covered': 172, 'of': 237, 'rate': 0.7257}, reported {'covered': 172, 'of': 237, 'rate': 0.7257}"
+  },
+  {
+   "name": "viol_coverage_bm matches report",
+   "ok": true,
+   "detail": "recomputed {'covered': 215, 'of': 237, 'rate': 0.9072}, reported {'covered': 215, 'of': 237, 'rate': 0.9072}"
+  },
+  {
+   "name": "viol_se_ratio_bm_over_binom_median matches report",
+   "ok": true,
+   "detail": "recomputed 1.634, reported 1.634"
+  },
+  {
+   "name": "viol_lag1_median matches report",
+   "ok": true,
+   "detail": "recomputed 0.555, reported 0.555"
+  },
+  {
+   "name": "viol_cluster_bootstrap.clusters matches report",
+   "ok": true,
+   "detail": "recomputed 140, reported 140"
+  },
+  {
+   "name": "viol_cluster_bootstrap.bm_ci matches report",
+   "ok": true,
+   "detail": "recomputed [0.8652, 0.9452], reported [0.8652, 0.9452]"
+  },
+  {
+   "name": "viol_cluster_bootstrap.binom_ci matches report",
+   "ok": true,
+   "detail": "recomputed [0.6627, 0.7823], reported [0.6627, 0.7823]"
+  },
+  {
+   "name": "viol_cluster_bootstrap.diff_ci matches report",
+   "ok": true,
+   "detail": "recomputed [0.1324, 0.2321], reported [0.1324, 0.2321]"
+  },
+  {
+   "name": "viol_cluster_bootstrap.discordant_bm_only matches report",
+   "ok": true,
+   "detail": "recomputed 43, reported 43"
+  },
+  {
+   "name": "viol_cluster_bootstrap.discordant_binom_only matches report",
+   "ok": true,
+   "detail": "recomputed 0, reported 0"
+  },
+  {
+   "name": "sealed hash PROTOCOL.md",
+   "ok": true,
+   "detail": "2aeed4911283"
+  },
+  {
+   "name": "sealed hash environment/pyproject.toml",
+   "ok": true,
+   "detail": "0d167539a0d6"
+  },
+  {
+   "name": "sealed hash environment/uv.lock",
+   "ok": true,
+   "detail": "fe67b361a18f"
+  },
+  {
+   "name": "sealed hash scripts/analyze.py",
+   "ok": true,
+   "detail": "bfdd31d55fcd"
+  },
+  {
+   "name": "sealed hash scripts/run_slice.py",
+   "ok": true,
+   "detail": "33821785f3e9"
+  },
+  {
+   "name": "sealed hash src/lta.py",
+   "ok": true,
+   "detail": "02435c377666"
+  },
+  {
+   "name": "sealed hash tests/test_lta.py",
+   "ok": true,
+   "detail": "5d631a38081d"
+  },
+  {
+   "name": "sealed hash tests/test_runner.py",
+   "ok": true,
+   "detail": "582a63fda38e"
+  },
+  {
+   "name": "protocol outcome recomputed is refuted",
+   "ok": true,
+   "detail": "215 of 237, half-width 0.0400, 43 discordant"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two task rows from different runs",
+   "rejected": true,
+   "failed_checks": [
+    "each run has tasks 0 to 4 in order, one shared run key"
+   ]
+  },
+  {
+   "name": "score change: move one covered violation estimate outside its interval",
+   "rejected": true,
+   "failed_checks": [
+    "binomial SE identity: n = 4 chains x n_hyper x H/period jobs, n - 12 windows for violation",
+    "viol_coverage_binom matches report",
+    "viol_coverage_bm matches report"
+   ]
+  },
+  {
+   "name": "membership change: drop one set and policy run",
+   "rejected": true,
+   "failed_checks": [
+    "run order in tasks.jsonl equals progress.jsonl order",
+    "n_hyper per run equals progress.jsonl",
+    "n_rows matches report",
+    "n_sets_policies matches report"
+   ]
+  },
+  {
+   "name": "label flip: flip the policy label of one run",
+   "rejected": true,
+   "failed_checks": [
+    "run order in tasks.jsonl equals progress.jsonl order",
+    "n_sets_policies matches report",
+    "viol_cluster_bootstrap.clusters matches report"
+   ]
+  },
+  {
+   "name": "membership change: make one eligible task ineligible",
+   "rejected": true,
+   "failed_checks": [
+    "viol_nonzero_tasks matches report",
+    "viol_coverage_binom matches report",
+    "viol_coverage_bm matches report",
+    "viol_lag1_median matches report"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.9072,
+  "primary_covered": 215,
+  "primary_of": 237,
+  "control_binomial": {
+   "covered": 172,
+   "of": 237,
+   "rate": 0.7257
+  },
+  "outcome": "refuted",
+  "bootstrap_note": "numpy default_rng(0), sorted run keys, 2000 resamples as PROTOCOL.md states; intervals compared at tolerance 0.01; half-width (upper - lower)/2 compared with the 0.04 floor using values rounded to 4 places",
+  "all": {
+   "n_rows": 750,
+   "n_sets_policies": 150,
+   "all_converged": true,
+   "n_hyper_median": 6250.0,
+   "miss_abs_pp": {
+    "mean": 0.0344,
+    "median": 0.0,
+    "p99": 0.3362,
+    "max": 0.53
+   },
+   "miss_nonzero_tasks": 285,
+   "miss_coverage_binom": {
+    "covered": 280,
+    "of": 285,
+    "rate": 0.9825
+   },
+   "miss_coverage_bm": {
+    "covered": 269,
+    "of": 285,
+    "rate": 0.9439
+   },
+   "miss_se_ratio_bm_over_binom_median": 0.876,
+   "viol_abs_pp": {
+    "mean": 0.0497,
+    "median": 0.0,
+    "p99": 0.6286,
+    "max": 1.1237
+   },
+   "viol_nonzero_tasks": 237,
+   "viol_coverage_binom": {
+    "covered": 172,
+    "of": 237,
+    "rate": 0.7257
+   },
+   "viol_coverage_bm": {
+    "covered": 215,
+    "of": 237,
+    "rate": 0.9072
+   },
+   "viol_se_ratio_bm_over_binom_median": 1.634,
+   "viol_lag1_median": 0.555,
+   "viol_cluster_bootstrap": {
+    "clusters": 140,
+    "bm_ci": [
+     0.8652,
+     0.9452
+    ],
+    "binom_ci": [
+     0.6627,
+     0.7823
+    ],
+    "diff_ci": [
+     0.1324,
+     0.2321
+    ],
+    "discordant_bm_only": 43,
+    "discordant_binom_only": 0
+   }
+  }
+ }
+}

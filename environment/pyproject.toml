@@ -1,0 +1,5 @@
+[project]
+name = "lta-check"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy==2.2.6", "scipy==1.15.3", "drs==2.0.0", "pytest==8.3.5"]

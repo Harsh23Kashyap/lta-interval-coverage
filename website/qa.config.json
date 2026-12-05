@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-113-prefs"],
+  "steps": [
+    {"name": "filter missed by both", "actions": [{"click": "[data-filter=both-missed]"}], "expect": [{"text": ["#case-verdict", "Neither interval"]}]},
+    {"name": "filter all and pick a task", "actions": [{"click": "[data-filter=all]"}, {"select": ["#case", "s2000-edf-t4"]}], "expect": [{"text": ["#case-title", "Seed 2000, EDF, task 4"]}]},
+    {"name": "open the example in the inspector", "actions": [{"click": "#open-example"}], "expect": [{"text": ["#case-verdict", "Only the batch-means interval"]}]},
+    {"name": "open methods", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] div"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": "#static-list"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}
