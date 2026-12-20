@@ -114,7 +114,8 @@ function render(data: StudyData): void {
   app.innerHTML = `
   <div class="split">
     <div>
-      <h1>When a sampler estimates how often a task breaks its (3,4) weakly-hard constraint, does its 95% interval contain the exact rate?</h1>
+      <h1>Checking weakly-hard failure intervals</h1>
+<details class="study-question"><summary>Read the full question</summary><p>When a sampler estimates how often a task breaks its (3,4) weakly-hard constraint, does its 95% interval contain the exact rate?</p></details>
       <p class="lede">Cai, Phan and Thiagarajan (RTNS 2024) estimate long-run deadline miss ratios and (3,4) violation rates by sampling the schedule, and show the estimates sit close to the exact values. ${esc("Table 2 of the paper reports means of 0.026 to 0.039 pp and 99th percentiles of 0.351 to 0.518 pp.")} The paper reports point accuracy only. We asked whether the error bars around those estimates hold.</p>
       <div class="result">
         <p class="label">Our extension, 5-task sets, uniform distribution: batch-means interval</p>
